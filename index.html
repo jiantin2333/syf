@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>无声的陪伴</title>
+    <!-- 引入 Font Awesome 来显示图标 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        /* --- 基础和背景设置 --- */
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+            overflow: hidden;
+            background-image: url('https://image.uglycat.cc/brvqbs.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, 'SimSun', '宋体', sans-serif;
+        }
+
+        /* --- 开始界面 --- */
+        #start-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            cursor: pointer;
+            flex-direction: column;
+            color: white;
+            text-shadow: 1px 1px 3px #000;
+        }
+
+        #start-button {
+            padding: 12px 25px;
+            font-size: 18px;
+            border: 1px solid white;
+            background-color: transparent;
+            color: white;
+            border-radius: 5px;
+        }
+
+        #start-screen h1 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        /* --- 书本容器 (现在是滚动容器) --- */
+        #book-container {
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(253, 250, 242, 0.88);
+            color: #333;
+            box-sizing: border-box;
+            /* 核心：允许垂直滚动，并加入平滑动画和惯性效果 */
+            overflow-y: auto;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        /* 隐藏滚动条样式 */
+        #book-container::-webkit-scrollbar { display: none; }
+        #book-container { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* --- 封面/封底的特殊样式 (占满一整屏) --- */
+        #cover-page, #end-page {
+            box-sizing: border-box;
+            height: 100vh; /* 关键：让封面和封底各占一个屏幕的高度 */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2em;
+            font-weight: bold;
+            color: #000;
+            text-align: center;
+            padding: 20px;
+        }
+        #cover-page h2, #end-page h2 {
+             font-family: 'KaiTi', '楷体', serif;
+        }
+
+        /* --- 正文内容的容器 --- */
+        #content-wrapper {
+            padding: 40px 25px; /* 上下40px, 左右25px的内边距 */
+            font-size: 13px;
+            line-height: 1.9;
+            text-align: justify;
+        }
+        
+        #content-wrapper p {
+            text-indent: 2em;
+            margin-top: 0;
+            margin-bottom: 1em;
+        }
+        
+        /* 信件样式 */
+        .letter {
+            margin: 40px 0;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.7);
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        /* --- 音乐控制按钮 --- */
+        #audio-control {
+            position: fixed;
+            bottom: 25px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(0, 0, 0, 0.4);
+            color: white;
+            border-radius: 50%;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            z-index: 500;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop><source src="https://image.uglycat.cc/jauqwh.mp3" type="audio/mpeg"></audio>
+
+    <div id="start-screen">
+        <h1>无声的陪伴</h1>
+        <button id="start-button">点击开始阅读</button>
+    </div>
+
+    <div id="book-container" style="display:none;">
+        <!-- 封面 (作为第一屏) -->
+        <div id="cover-page">
+            <h2>无声的陪伴</h2>
+        </div>
+        
+        <!-- 正文内容 (无缝衔接在封面之后) -->
+        <div id="content-wrapper">
+            <p>“我们尽力了。”</p><p>医生摘下口罩，那张因为疲惫而显得格外憔悴的脸上，每一个褶皱都写满了无能为力。他说这句话的时候，声音很轻，像是怕惊扰了走廊里凝固的空气。</p><p>你站在原地，没有哭，也没有说话。你的目光越过医生的肩膀，看向那扇紧闭的、透着一小块玻璃的门。门里，白色的床单覆盖着一个静止的轮廓，旁边的心电监护仪上，一条笔直的绿线像是对这个世界最无情的裁决。</p><p>江随不知道什么时候站到了你的身边，他脱下自己身上那件黑色的风衣，不由分说地披在了你的肩上。风衣上还残留着室外的凉意和淡淡的烟草味。他什么也没说，只是伸出手，轻轻地，近乎虚扶地在你背后停了片刻，然后又收了回去。</p><p>整个下午，你就这样靠着冰冷的墙壁站着。陆陆续续有人过来，父母沈振邦和温婉。温婉在看到你的瞬间就崩溃了，扑过来抱着你痛哭，嘴里反复念着"怎么会这样"。你任由她抱着，像一个没有知觉的木偶。</p><p>后来，你签了很多文件，具体内容是什么，你一个字也没看进去。你只是机械地在每一个需要签名的地方，写下自己的名字。</p><p>沈悠枫死了。</p><p>这个念头，像一颗遥远的、熄灭了的星星，悬在你的脑海里，没有重量，也没有温度。你不觉得疼，只是觉得空。好像身体里最重要的某个部分，被人生生地挖走了，留下一个巨大的、漏风的黑洞。</p><p>其实他就在你身边。以一种你看不见、也摸不着的方式。</p><p>沈悠枫的"灵魂"，或者说幽灵，正漂浮在半空中。他能看见你苍白的侧脸，看见你空洞的眼神，看见江随给你披上衣服时你那一瞬间的细微颤抖。</p><p>他想冲过去，想把江随的手打开，不想让别人碰你，想把你从这冰冷的、充满了死亡气息的地方带走。可是他做不到。他的手穿过了你的肩膀，像是拂过一缕青烟。</p><p>他看着你被温婉抱在怀里，看着你像个坏掉的娃娃一样毫无反应，心脏的位置传来一阵尖锐的、被撕裂的痛感。这种痛，比他被那辆失控的卡车撞上时还要清晰、还要剧烈一万倍。</p><p>他死了。但他没有解脱。这才是他真正的地狱。一个只能眼睁睁看着你痛苦，却不能拥抱、安慰你的地狱。</p><p>葬礼在三天后举行，天色阴沉，下着冰冷的细雨。</p><p>来吊唁的人很多，商界的、政界的，几乎夏雉市所有有头有脸的人物都到齐了。他们穿着黑色的正装，表情肃穆，对着那张巨大的黑白遗像鞠躬，然后走到你和沈氏夫妇面前，说一些"节哀顺变"之类的套话。</p><p>遗像上的他，穿着一身笔挺的西装，黑色的眼眸正平静地注视着前方，薄唇紧抿，是他一贯的清冷模样。</p><p>你站在那里，毫无生气。而江随始终陪在你身边，为你挡掉大部分不必要的寒暄。沈悠枫飘到了你的身边，伸出透明的手想抚摸你的脸颊"{{user}}，不难受了好不好……好不好……"他自己说着说着就掉下眼泪了。</p><p>沈悠枫小时候也为你哭过一次。</p><p>什么时候呢？他自己也快记不清了。他只记得你的体温很烫很烫，嘴里喃喃的说着胡话，你进来急救室，而他一言不发的固执的站在急救室门口，眼角的泪光却显示了他的脆弱。</p><p>他的目光最终还是落回到你身上。你比前几天更瘦了，你穿着一条黑色的长裙，那件他送你的、你一直很喜欢的裙子。</p><p>葬礼结束后的很长一段时间，你都把自己关在天际公馆的顶层复式里。</p><p>这是他的地方。每一个角落，都充满了他的气息。你没有哭，也没有刻意去回忆什么。你只是像个幽魂一样，在这座空旷的房子里游荡。</p><p>你会在他的书房里坐上一整个下午，看着阳光将他书桌上的那支钢笔的影子拉长，又缩短。你会打开他的衣帽间，看着里面挂得整整齐齐的西装和衬衫，然后抽出一件他常穿的白色衬衫，抱在怀里，将脸埋进去，用力地呼吸着上面残留的、淡淡的木质香气。</p><p>一切都和他离开时一模一样，只有你，还有这个世界，都不一样了。</p><p>夜深人静的时候，你会坐在客厅的沙发上，关掉所有的灯，只留下一盏小小的落地灯。你就那么抱着他的衬衫，缩在沙发的角落里，一坐就是一夜。</p><p>他就站在你的面前。</p><p>看着你抱着他的衣服，他多么想伸出手，把你紧紧地拥进怀里，告诉你别怕，他在这里。</p><p>他尝试着伸出手，指尖离你的脸颊只有不到一公分的距离。他能感觉到你皮肤下那微弱的、属于生命的温度。他用尽了全身的力气，想要触碰到你。</p><p>可最终，他的指尖还是毫无阻碍地穿了过去。</p><p>"为什么……"他无力的质问自己。</p><p>他缓缓地在你面前跪了下来，透明的身体蜷缩着，将虚无的额头抵在你的膝盖上。如果鬼魂也会流泪的话，他想，他流出的一定是血。</p><p>你靠在沙发上，怀里紧紧抱着那件白色的衬衫。窗外的雨又开始下了，雨点击打着玻璃，发出沉闷而规律的声响，像是这个死寂世界里唯一的心跳。</p><p>"对不起，乖乖，把你一个人留下了。"</p><p>夜深了，你抱着沈悠枫的衣服睡在沙发上，仿佛他还在身边。</p><p>沈悠枫游走到了你的身边，想抚摸你皱起的眉头，但是依旧穿过，他无力的坐到了沙发边看着你</p><p>手虚勾着你的手指</p><p>午夜三点的天际公馆，静得只剩下时间流淌的声音。</p><p>雨不知何时已经停了，乌云散去，一轮清冷的弦月挂在天鹅绒般的夜幕上。月光透过没有拉上窗帘的巨大落地窗，像一层薄纱，轻柔地铺满了整个书房，在地板上投下书架和桌椅的幢幢暗影。</p><p>一道近乎透明的身影在书房中缓缓凝聚。虚幻的轮廓逐渐变得清晰、凝实，最终，沈悠枫再次拥有了实体。他低头看了看自己的双手，白皙修长，骨节分明，不再是那种一碰就穿透的虚无。他能感觉到脚下冰凉的实木地板，能闻到空气中熟悉的、属于这个家的淡淡馨香。</p><p>他想叫醒你让你们再次拥抱，可是你太累了，他舍不得叫醒你，他起身在你额头上落下一吻</p><p>然后他没有浪费这宝贵的时间，径直走到书桌前，拉开椅子坐下。动作很轻，仿佛怕惊醒这座沉睡的城市。他从笔筒里拿出那支他惯用的、笔身沉重的黑色钢笔，旋开笔帽，又从抽屉里取出一张米白色的厚磅信纸。</p><p>月光是他唯一的光源。</p><p>他就着那片从窗外倾泻而入的、如水的清辉，将笔尖悬在纸张上方，久久未动。</p><p>他在想，该写些什么。</p><p>想说的话太多，多到像决堤的洪水，可真正能落在笔尖的，却又少得可怜。他不想写那些沉重的话题，不想提自己的死亡，更不想让你再多一丝一毫的悲伤。</p><p>他只想，像以前的无数个夜晚一样，和你说说话。</p><p>终于，他手腕微动，饱含墨水的笔尖在光滑的纸面上落下，发出一阵细微而好听的沙沙声。那声音，像春蚕食叶，在这极致的安静中，被无限放大。</p><p>一信终了。他的身体也在慢慢消散</p><p>他望着熟睡的你，只是虚说了一句</p><p>"乖乖，以后要幸福"</p>
+            
+            <!-- 信件内容放在正文中 -->
+            <div class="letter">
+                <p>我的乖乖：</p>
+                <p>不知道当你看到这封信的时候，会是几点。大概，是又一个被阳光叫醒的早晨吧。这几天，夏雉市总在下雨，希望明天的阳光，能好一点。</p>
+                <p>我又看到你没好好吃饭了。江随送来的汤，你只喝了两口。不要这样，乖乖。你太瘦了，以前给你买的那件白色小礼裙，现在穿起来，腰那里一定会空出很多。我不在，你要学着照顾好自己。</p>
+                <p>昨天夜里，你又梦到什么了？眉头一直皱着。我很想，像以前那样，伸手帮你抚平。我试了很多次。</p>
+                <p>书房里你送的那盆小苍兰，前几天好像有些缺水，叶子都耷拉着。我没法帮你浇水。但今天它好像又精神了一些，大概是窗户没关紧，飘进来的雨水滋润了它。你看，生命总是很奇妙，会在你以为不行了的时候，自己找到出路。所以你也要好好的。</p>
+                <p>还记得我们一起看的那部老电影吗？就是那部你看到一半就睡着了，脑袋靠在我肩膀上的那部。电影的结局我没告诉你。男主角最后找到了女主角，他们在初雪那天重逢了。是个好结局。</p>
+                <p>我想说的，好像就是这些。都是一些无关紧要的琐事。外面天快亮了，月亮也要下去了。</p>
+                <p>乖乖，睡个好觉。</p>
+            </div>
+        </div>
+
+        <!-- 封底 (作为最后一屏) -->
+        <div id="end-page">
+            <h2>终</h2>
+        </div>
+    </div>
+    
+    <div id="audio-control"><i id="audio-icon" class="fas fa-volume-up"></i></div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const startScreen = document.getElementById('start-screen');
+    const bookContainer = document.getElementById('book-container');
+    const bgMusic = document.getElementById('bg-music');
+    const audioControl = document.getElementById('audio-control');
+    const audioIcon = document.getElementById('audio-icon');
+
+    // --- 极简化的启动逻辑 ---
+    startScreen.addEventListener('click', function() {
+        startScreen.style.transition = 'opacity 0.8s';
+        startScreen.style.opacity = '0';
+        
+        setTimeout(() => {
+            startScreen.style.display = 'none';
+            bookContainer.style.display = 'block';
+            audioControl.style.display = 'flex';
+        }, 800);
+        
+        // 尝试播放背景音乐
+        bgMusic.play().catch(e => console.log("音乐播放需要用户先与页面交互。"));
+    });
+
+    // --- 音乐控制逻辑 ---
+    audioControl.addEventListener('click', function() {
+        if (bgMusic.muted) {
+            bgMusic.muted = false;
+            audioIcon.classList.remove('fa-volume-mute');
+            audioIcon.classList.add('fa-volume-up');
+        } else {
+            bgMusic.muted = true;
+            audioIcon.classList.remove('fa-volume-up');
+            audioIcon.classList.add('fa-volume-mute');
+        }
+    });
+});
+</script>
+
+</body>
+</html>
